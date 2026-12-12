@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 1: الأنظمة العددية والشفرات | Digital Logic Design</title>
+<meta name="description" content="الأنظمة الثنائي والثماني والستّ عشري، والتحويل بينها، والمتمّمات، والأعداد المؤشّرة، والشفرات BCD وGray وASCII.">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ngx-theme')||'dark')}catch(e){}</script>
+</head>
+<body style="--c:#3b82f6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="aM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--orange)"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--purple)"/></marker>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Digital Logic Design</small></span></a>
+  <nav class="nav" id="nav"><a href="../index.html">الرئيسية</a><a href="../index.html#units">كل الوحدات</a><a href="../index.html#contact">تواصل</a></nav>
+  <div class="tools"><button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="pbar" id="pbar"></div>
+</div></header>
+<section class="uhero"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="../index.html">الرئيسية</a> ‹ <a href="../index.html#units">الوحدات</a> ‹ الوحدة 1</div>
+    <div class="en2">UNIT 1 • Number Systems & Codes</div>
+    <h1>الأنظمة العددية والشفرات</h1>
+    <p>الأنظمة الثنائي والثماني والستّ عشري، والتحويل بينها، والمتمّمات، والأعداد المؤشّرة، والشفرات BCD وGray وASCII.</p>
+  </div>
+  <div class="big">01</div>
+</div></section>
+<div class="wrap layout">
+<aside class="toc"><h4>📚 دروس الوحدة</h4><div class="l" id="tocList"></div></aside>
+<main class="main">
+<div class="goals rv"><h2>🎯 أهداف الوحدة</h2><p style="color:var(--muted);margin-bottom:8px">في نهاية هذه الوحدة ستكون قادرًا على:</p><ul><li>التحويل بين الأنظمة <e>Binary</e> و<e>Octal</e> و<e>Decimal</e> و<e>Hexadecimal</e>.</li><li>تمثيل الأعداد السالبة بالمتمّم الأول والثاني <e>1's / 2's Complement</e>.</li><li>تنفيذ الجمع والطرح الثنائي واكتشاف الـ <e>Overflow</e>.</li><li>فهم الشفرات <e>BCD</e> و<e>Gray</e> و<e>ASCII</e>.</li><li>فهم الـ <e>Parity Bit</e> لاكتشاف الأخطاء.</li></ul></div>
+<section class="lesson rv" id="l1" data-n="1.1" data-t="الإشارة الرقمية والنظام الثنائي">
+<div class="lh"><span class="ln">1.1</span><h2>الإشارة الرقمية والنظام الثنائي<small>Digital Signals & Binary</small></h2></div>
+<p>الكميات الفيزيائية (حرارة، صوت، ضوء) <e>Analog</e>: تأخذ أي قيمة ضمن مدى. أمّا الدوائر الرقمية فتتعامل مع <mark>مستويين فقط</mark> للجهد، يُرمز إليهما بـ <code>1</code> (<e>High</e>، مثلًا 5 V) و<code>0</code> (<e>Low</e>، قرب 0 V).</p><figure class="fig"><svg viewBox="0 0 560 140" role="img" aria-label="analog vs digital"><text class="tx tb to" x="100" y="20" >Analog</text><path d="M20,90Q60,10 100,60T180,60" fill="none" stroke="var(--cyan)" stroke-width="3"/><text class="tx ts tm" x="100" y="125" >قيم مستمرة لا نهائية</text><text class="tx tb to" x="420" y="20" >Digital</text><path d="M340,90H380V30H430V90H480V30H520" fill="none" stroke="var(--orange)" stroke-width="3"/><text class="tx ts tg" x="340" y="32" >1</text><text class="tx ts tr" x="340" y="88" >0</text><text class="tx ts tm" x="420" y="125" >مستويان: High و Low</text></svg><figcaption>الإشارة التناظرية مقابل الإشارة الرقمية</figcaption></figure><p>لماذا الرقمي؟</p><ul><li><b>مقاومة الضوضاء</b>: يكفي أن نعرف هل الجهد أقرب إلى 0 أم إلى 1.</li><li><b>سهولة التخزين والنسخ</b> دون فقدان في الجودة.</li><li><b>سهولة التصميم والتكامل</b>: ملايين البوّابات في شريحة واحدة.</li></ul>
+<p>البتّ <k>Bit</k> هو أصغر وحدة معلومات (0 أو 1)، وكل 8 بتّات تكوّن <k>Byte</k>، وكل 4 بتّات تكوّن <k>Nibble</k>.</p>
+</section>
+<section class="lesson rv" id="l2" data-n="1.2" data-t="الأنظمة العددية والتحويل بينها">
+<div class="lh"><span class="ln">1.2</span><h2>الأنظمة العددية والتحويل بينها<small>Number Systems & Conversion</small></h2></div>
+<div class="tw"><table><tr><th>النظام</th><th>الأساس</th><th>الرموز</th></tr><tr><td class="l">Binary</td><td>2</td><td class="m">0 1</td></tr><tr><td class="l">Octal</td><td>8</td><td class="m">0 – 7</td></tr><tr><td class="l">Decimal</td><td>10</td><td class="m">0 – 9</td></tr><tr><td class="l">Hexadecimal</td><td>16</td><td class="m">0 – 9 , A – F</td></tr></table></div>
+<h3>من أي نظام إلى العشري</h3><p>نضرب كل رقم في أساس النظام مرفوعًا إلى قوّة موضعه: <code>1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀</code>.</p>
+<h3>من العشري إلى نظام آخر</h3><p>نقسم العدد على الأساس مرارًا ونسجّل البواقي، ثم نقرؤها <mark>من الأسفل إلى الأعلى</mark>: لتحويل <code>25</code> إلى ثنائي: 25÷2 = 12 (باقي 1)، 12÷2 = 6 (0)، 6÷2 = 3 (0)، 3÷2 = 1 (1)، 1÷2 = 0 (1) ← <code>11001₂</code>.</p>
+<h3>الاختصار بين Binary و Octal و Hex</h3><p>كل رقم Octal يقابل 3 بتّات، وكل رقم Hex يقابل 4 بتّات: <code>1010 1111₂ = AF₁₆</code>، و<code>101 011 111₂ = 537₈</code>.</p><div class="widget" data-w="conv"><h4>🧪 جرّب بنفسك: محوّل الأنظمة العددية</h4><label>العدد <input type="text" name="v" value="25" dir="ltr" style="width:160px"></label><label>نظامه <select name="b"><option value="10" selected>Decimal</option><option value="2">Binary</option><option value="8">Octal</option><option value="16">Hex</option></select></label><div class="out"></div></div>
+</section>
+<section class="lesson rv" id="l3" data-n="1.3" data-t="المتمّمات والأعداد المؤشّرة">
+<div class="lh"><span class="ln">1.3</span><h2>المتمّمات والأعداد المؤشّرة<small>Complements & Signed Numbers</small></h2></div>
+<p>لتمثيل الأعداد السالبة تُستخدم ثلاث طرق في عدد من <code>n</code> بتّ:</p>
+<div class="tw"><table><tr><th>الطريقة</th><th>القاعدة</th><th>المدى (n بتّ)</th></tr><tr><td class="l">Sign-Magnitude</td><td>أول بتّ للإشارة والباقي القيمة المطلقة</td><td class="m">−(2ⁿ⁻¹−1) … +(2ⁿ⁻¹−1)</td></tr><tr><td class="l">1's Complement</td><td>قلب كل البتّات</td><td class="m">−(2ⁿ⁻¹−1) … +(2ⁿ⁻¹−1)</td></tr><tr><td class="l">2's Complement</td><td>المتمّم الأول + 1</td><td class="m">−2ⁿ⁻¹ … +(2ⁿ⁻¹−1)</td></tr></table></div>
+<p>يُفضَّل <mark>المتمّم الثاني</mark> لأنه يملك تمثيلًا وحيدًا للصفر، ويحوّل الطرح إلى جمع: <code>A − B = A + (2's complement of B)</code>.</p><div class="widget" data-w="comp"><h4>🧪 جرّب بنفسك: التمثيل المؤشّر</h4><label>العدد (عشري) <input type="number" name="v" value="-18"></label><label>عدد البتّات <select name="n"><option>4</option><option selected>8</option><option>16</option></select></label><div class="out"></div></div><div class="co exam"><b class="t">🎓 للامتحان</b>لإيجاد المتمّم الثاني بسرعة: انسخ البتّات من اليمين حتى أول 1 (وانسخه)، ثم اقلب كل ما بعده.</div>
+</section>
+<section class="lesson rv" id="l4" data-n="1.4" data-t="الجمع والطرح الثنائي والـ Overflow">
+<div class="lh"><span class="ln">1.4</span><h2>الجمع والطرح الثنائي والـ Overflow<small>Binary Arithmetic & Overflow</small></h2></div>
+<p>قواعد الجمع: <code>0+0=0</code>، <code>0+1=1</code>، <code>1+0=1</code>، <code>1+1=10</code> (مجموع 0 وحمل 1)، و<code>1+1+1=11</code>.</p>
+<pre>  0 1 1 0 1      (13)
++ 0 0 1 1 1      ( 7)
+-----------
+  1 0 1 0 0      (20)  ← الحمل يتسلسل عبر الخانات</pre>
+<p>عند الجمع بالمتمّم الثاني يحدث <mark>Overflow</mark> إذا خرج الناتج عن مدى n بتّ، ونكتشفه عندما:</p>
+<ul><li>جمع عددين <b>موجبين</b> أعطى ناتجًا <b>سالبًا</b>، أو</li><li>جمع عددين <b>سالبين</b> أعطى ناتجًا <b>موجبًا</b>، أو بمقارنة حمل الدخل وحمل الخرج على أعلى خانة: <code>V = C<sub>in</sub> ⊕ C<sub>out</sub></code>.</li></ul>
+<div class="co warn"><b class="t">⚠ مثال</b>في 4 بتّات: <code>0111 (+7) + 0011 (+3) = 1010</code> وهي −6 بالمتمّم الثاني، أي حدث Overflow لأن +10 خارج المدى (−8 … +7).</div>
+</section>
+<section class="lesson rv" id="l5" data-n="1.5" data-t="الشفرات">
+<div class="lh"><span class="ln">1.5</span><h2>الشفرات<small>Codes</small></h2></div>
+<h3>BCD (Binary Coded Decimal)</h3><p>يُمثَّل كل رقم عشري بـ 4 بتّات: <code>259 = 0010 0101 1001</code>. وعند جمع رقمين إذا زاد الناتج عن 9 (أو خرج حمل) <mark>نضيف 6 (0110)</mark> للتصحيح.</p>
+<h3>شفرة Gray</h3><p>لا يتغيّر فيها إلا بتّ واحد بين عددين متتاليين، فتقلّ الأخطاء في المشفّرات الدوّارة. التحويل: <code>G<sub>n−1</sub> = B<sub>n−1</sub></code> و<code>G<sub>i</sub> = B<sub>i+1</sub> ⊕ B<sub>i</sub></code>.</p><div class="widget" data-w="gray"><h4>🧪 جرّب بنفسك: Binary و Gray</h4><label>العدد (0–255) <input type="number" name="v" value="9" min="0" max="255"></label><div class="out"></div></div><h3>ASCII</h3><p>تمثّل كل حرف برقم من 7 بتّات: <code>A = 65 = 100 0001</code>، <code>a = 97</code>، <code>0 = 48</code>. وتوجد <e>Unicode</e> للغات المتعدّدة.</p>
+<h3>بتّ التكافؤ Parity</h3><p>بتّ إضافي يجعل عدد الواحدات <e>زوجيًّا Even</e> أو <e>فرديًّا Odd</e>، فيكشف خطأ بتّ واحد (لكنه لا يصلحه). مثلًا البيانات <code>1011001</code> فيها 4 واحدات، فبتّ Even Parity = <code>0</code>.</p>
+</section>
+
+<section class="lesson summary" id="sum" data-n="★" data-t="ملخص الوحدة"><div class="lh"><span class="ln">★</span><h2>ملخص الوحدة<small>Key Takeaways</small></h2></div><ul><li>الحاسب يعمل بالنظام الثنائي لأن الدائرة لها حالتان: 0 و1.</li><li>يُحوَّل العدد العشري إلى ثنائي بالقسمة المتكرّرة على 2.</li><li>المتمّم الثاني = المتمّم الأول + 1، وبه يتحوّل الطرح إلى جمع.</li><li>في شفرة <e>Gray</e> يتغيّر بتّ واحد فقط بين عددين متتاليين.</li><li>يضيف <e>Parity</e> بتًّا لجعل عدد الواحدات زوجيًّا أو فرديًّا.</li></ul></section>
+<div class="pn"><a class="pv" href="../index.html"><small>→ رجوع</small><b>الصفحة الرئيسية</b></a><a class="nx" href="unit-2.html" style="--c:#06b6d4"><small>الوحدة التالية ←</small><b>الجبر البولي والبوّابات المنطقية</b></a></div>
+</main></div>
+<footer class="foot">
+<div class="wrap">
+ <div class="fgrid">
+  <div class="fcol fabout">
+   <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Digital Logic Design</small></span></a>
+   <p>منصّة تعليمية تشرح مواد كلية الحاسبات والمعلومات بأسلوب مبسّط، يجمع بين الشرح العربي الواضح والمصطلحات الإنجليزية والرسومات التوضيحية والتجارب التفاعلية.</p>
+   <div class="fsoc">
+    <a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener" aria-label="الصفحة الشخصية على Facebook" title="الصفحة الشخصية" style="--c:#1877f2"><svg class="fill" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.8v8h3.2z"/></svg></a>
+    <a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener" aria-label="صفحة الأكاديمية على Facebook" title="صفحة الأكاديمية" style="--c:#4c8dff"><svg viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></a>
+    <a href="https://t.me/Muh_Syd" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram" style="--c:#29a9eb"><svg class="fill" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.7.9z"/></svg></a>
+    <a href="https://wa.me/201104534626" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="--c:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.7 7.6c-.4.7-.4 1.7.3 3 1 1.8 2.4 3.1 4.2 3.9 1 .4 1.7.2 2.1-.2l.5-.8-1.9-1.1-.8.7c-.8-.3-1.9-1.4-2.3-2.3l.6-.6-.9-2z"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol">
+   <h4>روابط سريعة</h4>
+   <ul class="flinks">
+    <li><a href="../index.html#top">الرئيسية</a></li><li><a href="../index.html#about">عن المادة</a></li><li><a href="../index.html#units">فهرس الوحدات</a></li><li><a href="../index.html#instructor">المهندس</a></li><li><a href="../index.html#contact">تواصل معنا</a></li>
+   </ul>
+  </div>
+  <div class="fcol funits">
+   <h4>وحدات المادة</h4>
+   <ul class="flinks"><li><a href="unit-1.html"><b>01</b>الأنظمة العددية والشفرات</a></li><li><a href="unit-2.html"><b>02</b>الجبر البولي والبوّابات المنطقية</a></li><li><a href="unit-3.html"><b>03</b>تبسيط الدوال: خريطة كارنوه</a></li><li><a href="unit-4.html"><b>04</b>تصميم الدوائر التوافقية</a></li><li><a href="unit-5.html"><b>05</b>القلّابات والمنطق التتابعي المتزامن</a></li><li><a href="unit-6.html"><b>06</b>تحليل وتصميم الآلات منتهية الحالات</a></li><li><a href="unit-7.html"><b>07</b>المسجّلات والعدّادات</a></li><li><a href="unit-8.html"><b>08</b>الذاكرة والمنطق القابل للبرمجة</a></li><li><a href="unit-9.html"><b>09</b>لغة وصف العتاد Verilog</a></li></ul>
+  </div>
+  <div class="fcol">
+   <h4>تواصل معنا</h4>
+   <ul class="fcontact">
+    <li><span>Telegram</span><a href="https://t.me/Muh_Syd" target="_blank" rel="noopener">@Muh_Syd</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/201104534626" target="_blank" rel="noopener">01104534626</a></li>
+    <li><span>الصفحة الشخصية</span><a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><span>صفحة الأكاديمية</span><a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener">Facebook</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="fbar">
+  <p>إعداد وشرح: <b>Eng: Muhammad Sayed</b> — Software Engineer</p>
+  <button class="totop" id="toTop" type="button" aria-label="العودة إلى الأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>إلى الأعلى</button>
+ </div>
+</div>
+</footer>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</body></html>
